@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Вход — Афиша{% endblock %}
+{% block content %}
+  <h1>Вход</h1>
+  <form class="card form" method="post">
+    <label>
+      <div class="label">Логин</div>
+      <input name="username" autocomplete="username" required />
+    </label>
+    <label>
+      <div class="label">Пароль</div>
+      <input name="password" type="password" autocomplete="current-password" required />
+    </label>
+    <div class="row">
+      <button class="btn" type="submit">Войти</button>
+      <a class="btn secondary" href="{{ url_for('register') }}">Регистрация</a>
+    </div>
+    <div class="muted small" style="margin-top:10px;">
+      Дефолтный админ: <span class="mono">admin</span> / <span class="mono">admin</span>
+    </div>
+  </form>
+{% endblock %}
+

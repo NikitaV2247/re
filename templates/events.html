@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Мероприятия — Афиша{% endblock %}
+{% block content %}
+  <h1>Мероприятия</h1>
+  <p class="muted">Данные читаются из SQLite. Сортировка по дате начала.</p>
+
+  {% if events|length == 0 %}
+    <div class="card">
+      <div class="muted">Пока нет мероприятий.</div>
+      {% if g.user and g.user.role == 'admin' %}
+        <div style="margin-top: 10px;">
+          <a class="btn" href="{{ url_for('admin_event_new') }}">Добавить первое</a>
+        </div>
+      {% endif %}
+    </div>
+  {% else %}
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Место</th>
+            <th>Начало</th>
+            <th>Конец</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for e in events %}
+            <tr>
+              <td class="mono">{{ e.id }}</td>
+              <td>
+                <div class="strong">{{ e.title }}</div>
+                {% if e.description %}
+                  <div class="muted small">{{ e.description }}</div>
+                {% endif %}
+              </td>
+              <td>{{ e.venue }}</td>
+              <td class="mono">{{ e.starts_at }}</td>
+              <td class="mono">{{ e.ends_at or "" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+{% endblock %}
+
